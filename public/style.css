@@ -1,0 +1,152 @@
+:root {
+    --app-teal: #00796b;
+    --app-teal-dark: #005b4f;
+    --app-teal-light: #e0f2f1;
+    --app-income: #2e7d32;
+    --app-expense: #c62828;
+    --app-bg: #f1f5f4;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--app-bg);
+    font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #212529;
+}
+
+.app-header {
+    background-color: var(--app-teal);
+    padding: 0.75rem 0;
+}
+
+.brand-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.18);
+    font-size: 1.1rem;
+}
+
+.header-badge {
+    background-color: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    font-size: 0.8rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+}
+
+.auth-wrapper {
+    min-height: calc(100vh - 64px);
+}
+
+.auth-card {
+    max-width: 430px;
+    border-radius: 14px;
+    background-color: #ffffff;
+}
+
+.card-banner {
+    background: linear-gradient(135deg, var(--app-teal) 0%, var(--app-teal-dark) 100%);
+}
+
+.banner-rupee {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.18);
+    font-size: 1.4rem;
+}
+
+.summary-strip {
+    background-color: #f8faf9;
+    border: 1px solid #e2ecea;
+    border-radius: 10px;
+    padding: 0.65rem 0.5rem;
+}
+
+.strip-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #6c757d;
+}
+
+.strip-val {
+    font-size: 0.85rem;
+}
+
+.strip-divider {
+    width: 1px;
+    background-color: #dce6e4;
+}
+
+.text-income {
+    color: var(--app-income);
+}
+
+.text-expense {
+    color: var(--app-expense);
+}
+
+.text-balance {
+    color: var(--app-teal);
+}
+
+.ledger-tabs {
+    border-bottom: 2px solid #e6eeec;
+}
+
+.ledger-tabs .nav-link {
+    border: none;
+    color: #607d8b;
+    font-weight: 600;
+    padding-bottom: 0.65rem;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+}
+
+.ledger-tabs .nav-link.active {
+    color: var(--app-teal);
+    background-color: transparent;
+    border-bottom-color: var(--app-teal);
+}
+
+.form-label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #37474f;
+}
+
+.input-group-text {
+    background-color: var(--app-teal-light);
+    border-color: #cfd8dc;
+    color: var(--app-teal);
+}
+
+.form-control {
+    border-color: #cfd8dc;
+    padding: 0.6rem 0.8rem;
+}
+
+.form-control:focus {
+    border-color: var(--app-teal);
+    box-shadow: 0 0 0 0.2rem rgba(0, 121, 107, 0.16);
+}
+
+.btn-teal {
+    background-color: var(--app-teal);
+    border-color: var(--app-teal);
+    color: #ffffff;
+    border-radius: 8px;
+}
+
+.btn-teal:hover,
+.btn-teal:focus {
+    background-color: var(--app-teal-dark);
+    border-color: var(--app-teal-dark);
+    color: #ffffff;
+}
