@@ -4,8 +4,9 @@ const cors = require('cors');
 const path = require('path');
 const connection = require('./utils/connection-db');
 const userRoutes = require('./routes/userRoutes');
+const expenseRoutes = require('./routes/expenseRoutes');
 
-const user = require('./models/users');
+require('./models');
 
 app.use(express.json());
 app.use(cors());
@@ -14,6 +15,7 @@ app.get('/', (req, res)=>{
     res.sendFile(path.join(__dirname, 'public', 'signup.html')); 
 })
 app.use('/user', userRoutes);
+app.use('/expenses', expenseRoutes);
 
 const startServer = async () => {
     try {

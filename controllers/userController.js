@@ -46,7 +46,7 @@ const loginUser = async (req, res)=>{
         };
         const existingUser = await User.findOne({where: {email}});
             if(!existingUser){
-                return res.status(400).json({
+                return res.status(404).json({
                     message: "user not found"
                 })
             }

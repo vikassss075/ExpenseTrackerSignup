@@ -18,6 +18,7 @@ const formHandler = async (event) => {
 
         localStorage.setItem('token', response.data.token);
         alert(response.data.message);
+        window.location.href = '/expenses.html';
     } catch (error) {
         errorMsg.textContent = (error.response?.data?.message || 'Login failed');
     }
