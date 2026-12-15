@@ -5,6 +5,7 @@ const path = require('path');
 const connection = require('./utils/connection-db');
 const userRoutes = require('./routes/userRoutes');
 const expenseRoutes = require('./routes/expenseRoutes');
+const paymentRoutes = require('./routes/paymentRoutes');
 
 require('./models');
 
@@ -16,6 +17,7 @@ app.get('/', (req, res)=>{
 })
 app.use('/user', userRoutes);
 app.use('/expenses', expenseRoutes);
+app.use('/payment', paymentRoutes);
 
 const startServer = async () => {
     try {

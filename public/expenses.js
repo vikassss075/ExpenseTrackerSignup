@@ -1,4 +1,5 @@
 axios.defaults.baseURL = 'http://localhost:3000';
+const cashfree = Cashfree({ mode: 'sandbox' });
 const token = localStorage.getItem('token');
 if (!token) {
     window.location.href = '/login.html';
@@ -63,3 +64,31 @@ const deleteExpense = async (id)=>{
         console.log(error.message);
     }
 }
+
+const buyPremium = async()=>{
+    try{
+        const response = await axios.post('/payment/pay'); 
+        const { paymentSessionId, orderId } = response.data;
+        const result = await cashfree.checkout({
+            paymentSessionId,
+            redirectTarget: '_modal'
+        });
+        if (result.error) {
+            await axios.get(`/payment/status/${orderId}`);
+            alert('TRANSACTION FAILED');
+            return;
+        }
+
+        if (result.paymentDetails) {
+            const statusResponse = await axios.get(`/payment/status/${orderId}`);
+            if (statusResponse.data.status === 'SUCCESSFUL') {
+                alert('Transaction Successful! You are a Premium User now.');
+            } else {
+                alert('TRANSACTION FAILED');
+            }
+        }
+    } catch (error) {
+        console.log(error);
+        alert('TRANSACTION FAILED');
+    }
+};
