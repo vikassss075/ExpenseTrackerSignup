@@ -103,3 +103,23 @@ function showPremiumUI() {
     document.getElementById('premiumMessage').classList.remove('d-none');
     document.getElementById('leaderboardBtn').classList.remove('d-none');
 }
+
+const showLeaderboard = async () => {
+    try {
+        const response = await axios.get('/premium/showLeaderBoard');
+        const leaderboardSection = document.getElementById('leaderboardSection');
+        const leaderboardList = document.getElementById('leaderboardList');
+
+        leaderboardSection.classList.remove('d-none');
+        leaderboardList.innerHTML = '';
+
+        response.data.leaderboard.forEach((user) => {
+            const li = document.createElement('li');
+            li.textContent = `Name: ${user.name} - Total Expense: ${user.totalCost}`;
+            leaderboardList.appendChild(li);
+        });
+    } catch (error) {
+        console.log(error.response?.data?.message || error.message);
+    }
+};
+
