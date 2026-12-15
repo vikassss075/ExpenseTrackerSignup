@@ -17,6 +17,10 @@ window.addEventListener('DOMContentLoaded', async (event)=>{
     try{
         const response = await axios.get('/expenses')
 
+        if (response.data.isPremiumUser) {
+            showPremiumUI();
+        }
+
         response.data.expenses.forEach((expense) => {
             showExpenses(expense);
         });
@@ -82,6 +86,7 @@ const buyPremium = async()=>{
         if (result.paymentDetails) {
             const statusResponse = await axios.get(`/payment/status/${orderId}`);
             if (statusResponse.data.status === 'SUCCESSFUL') {
+                showPremiumUI();
                 alert('Transaction Successful! You are a Premium User now.');
             } else {
                 alert('TRANSACTION FAILED');
@@ -92,3 +97,9 @@ const buyPremium = async()=>{
         alert('TRANSACTION FAILED');
     }
 };
+
+function showPremiumUI() {
+    document.getElementById('buyPremiumBtn').classList.add('d-none');
+    document.getElementById('premiumMessage').classList.remove('d-none');
+    document.getElementById('leaderboardBtn').classList.remove('d-none');
+}

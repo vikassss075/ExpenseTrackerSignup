@@ -1,4 +1,4 @@
-const expenses = require('../models/expenses');
+const {User, Expenses} = require('../models');
 
 const addExpense = async(req, res)=>{
     const{spent, description, category} = req.body;
@@ -8,7 +8,7 @@ const addExpense = async(req, res)=>{
                 message: 'All fields are mandatory'
             });
         }
-        const expense = await expenses.create({
+        const expense = await Expenses.create({
             spent,
             description,
             category,
@@ -33,9 +33,12 @@ const addExpense = async(req, res)=>{
 
 const getExpenses = async (req, res) => {
     try {
-        const allExpenses = await expenses.findAll({where: {userId: req.userId}});
+        const user = await User.findByPk(req.userId, { attributes: ['isPremiumUser'] });
+
+        const allExpenses = await Expenses.findAll({where: {userId: req.userId}});
         return res.status(200).json({
             expenses: allExpenses,
+            isPremiumUser: user.isPremiumUser,
             message: 'Expenses fetched'
         });
     } catch (error) {
@@ -48,7 +51,7 @@ const getExpenses = async (req, res) => {
 const deleteExpense = async (req, res) => {
     try {
         const { id } = req.params;
-        const deletedCount = await expenses.destroy({
+        const deletedCount = await Expenses.destroy({
             where: { id,userId: req.userId }
         });
 

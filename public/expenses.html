@@ -9,6 +9,8 @@
 <body>
 <div class="d-flex justify-content-end p-3">
     <button type="button" id="buyPremiumBtn" class="btn btn-warning" onclick="buyPremium()">Buy Premium Membership</button>
+    <span id="premiumMessage" class="fw-bold text-success d-none">You are a premium user now</span>
+    <button type="button" id="leaderboardBtn" class="btn btn-primary ms-2 d-none" onclick="showLeaderboard()">Show Leaderboard</button>
 </div>
     <h2 class="mt-3 text-center">Expenses</h2>
     <form onsubmit="formHandler(event)">
